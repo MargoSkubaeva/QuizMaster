@@ -2855,3 +2855,38 @@ section:not(.hero) {
 .header {
   background-color: transparent;
 }
+/* ==========================================
+   HOME PAGE — QUIZ CARD ICONS
+========================================== */
+
+.home-users-icon {
+  display: block;
+  flex-shrink: 0;
+
+  width: 20px;
+  height: 20px;
+
+  background-image: url('./assets/icons/users.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.home-heart-icon {
+  display: block;
+  flex-shrink: 0;
+
+  width: 20px;
+  height: 20px;
+
+  background-image: url('./assets/icons/heart.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+
+  transition: transform 0.2s ease;
+}
+
+.card-heart:hover .home-heart-icon {
+  transform: scale(1.12);
+}
