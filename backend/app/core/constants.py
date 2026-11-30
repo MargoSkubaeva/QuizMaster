@@ -52,3 +52,10 @@ class QuizSort(str, Enum):
 QUIZ_LIST_MIN_LIMIT = 4
 QUIZ_LIST_MAX_LIMIT = 8
 QUIZ_LIST_DEFAULT_LIMIT = 4
+
+
+# Обмеження полів користувача (відповідають валідації форм у ТЗ)
+USER_NAME_MIN_LENGTH = 1
+USER_NAME_MAX_LENGTH = 32
+USER_PASSWORD_MIN_LENGTH = 8
+USER_PASSWORD_MAX_LENGTH = 64
