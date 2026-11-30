@@ -140,8 +140,13 @@ function renderQuizCards() {
     (_, index) => `
     <div class="quiz-card ${index === 0 ? 'active' : ''}">
       <div class="card-top">
-        <span class="card-users">👥 485</span>
-        <span class="card-heart">♡</span>
+                <div class="card-users">
+          <span class="home-users-icon" aria-hidden="true"></span>
+          <span class="users-count">485</span>
+        </div>
+        <button class="card-heart" type="button" aria-label="Add to favorites">
+          <span class="home-heart-icon" aria-hidden="true"></span>
+        </button>
       </div>
       <div class="card-content">
         <span class="card-theme">Themes</span>
