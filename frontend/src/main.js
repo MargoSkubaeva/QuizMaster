@@ -3,6 +3,12 @@ import './style.css';
 import { renderHome } from './pages/home.js';
 import { renderAdults } from './pages/adults.js';
 import { renderChildren } from './pages/children.js';
+import { renderDashboardHome } from './pages/dashboard-home.js';
+import { renderDashboardPassed } from './pages/dashboard-passed.js';
+import { renderDashboardQuizCard } from './components/dashboard-quiz-card.js';
+import { renderDashboardSettings } from './pages/dashboard-settings.js';
+import { saveUserProfile } from './data/user-profile.js';
+import { renderDashboardLogout } from './modals/dashboard-logout.js';
 
 import {
   renderQuiz,
@@ -26,6 +32,9 @@ const routes = {
   '/adults': renderAdults,
   '/children': renderChildren,
   '/quiz': renderQuiz,
+  '/dashboard': renderDashboardHome,
+  '/passed-quizzes': renderDashboardPassed,
+  '/settings': renderDashboardSettings,
 };
 
 // Render the current page
@@ -68,6 +77,45 @@ document.addEventListener('click', (event) => {
   window.history.pushState({}, '', url.pathname);
   renderPage();
   window.scrollTo(0, 0);
+});
+
+// Dashboard user dropdown
+document.addEventListener('click', (event) => {
+  const userButton = document.querySelector('.dashboard-user-button');
+
+  const userMenu = document.querySelector('#dashboard-user-menu');
+
+  if (!userButton || !userMenu) return;
+
+  if (event.target.closest('.dashboard-user-button')) {
+    const isOpen = userButton.getAttribute('aria-expanded') === 'true';
+
+    userButton.setAttribute('aria-expanded', String(!isOpen));
+
+    userMenu.hidden = isOpen;
+
+    return;
+  }
+
+  if (!event.target.closest('.dashboard-user')) {
+    userButton.setAttribute('aria-expanded', 'false');
+    userMenu.hidden = true;
+  }
+});
+
+// Close dashboard dropdown with Escape
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape') return;
+
+  const userButton = document.querySelector('.dashboard-user-button');
+
+  const userMenu = document.querySelector('#dashboard-user-menu');
+
+  if (!userButton || !userMenu || userMenu.hidden) return;
+
+  userButton.setAttribute('aria-expanded', 'false');
+  userMenu.hidden = true;
+  userButton.focus();
 });
 
 // Browser back and forward
@@ -660,3 +708,241 @@ renderPage();
 if (window.location.pathname === '/reset-password') {
   openAuthModal('new-password');
 }
+
+// Dashboard favorite button
+document.addEventListener('click', (event) => {
+  const favoriteButton = event.target.closest('.dashboard-card-favorite');
+
+  if (!favoriteButton) return;
+
+  const isFavorite = favoriteButton.classList.toggle('is-active');
+
+  favoriteButton.setAttribute('aria-pressed', String(isFavorite));
+
+  favoriteButton.setAttribute(
+    'aria-label',
+    isFavorite ? 'Remove from favorites' : 'Add to favorites'
+  );
+});
+
+// Dashboard load more quizzes
+document.addEventListener('click', (event) => {
+  const loadMoreButton = event.target.closest('.dashboard-load-more');
+
+  if (!loadMoreButton) return;
+
+  const grid = document.querySelector('.dashboard-passed-grid');
+
+  if (!grid) return;
+
+  const newCards = Array.from({ length: 4 }, () =>
+    renderDashboardQuizCard()
+  ).join('');
+
+  grid.insertAdjacentHTML('beforeend', newCards);
+});
+
+// Dashboard settings — password visibility
+document.addEventListener('click', (event) => {
+  const toggle = event.target.closest('.dashboard-settings-password-toggle');
+
+  if (!toggle) return;
+
+  const input = toggle
+    .closest('.dashboard-settings-password')
+    .querySelector('input');
+
+  const isVisible = input.type === 'password';
+
+  input.type = isVisible ? 'text' : 'password';
+
+  toggle.setAttribute('aria-pressed', String(isVisible));
+
+  toggle.setAttribute(
+    'aria-label',
+    isVisible ? 'Hide password' : 'Show password'
+  );
+
+  toggle.innerHTML = `
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      ${
+        isVisible
+          ? `
+            <path d="M2 12S6 5 12 5s10 7 10 7-4 7-10 7S2 12 2 12Z"/>
+            <circle cx="12" cy="12" r="3"/>
+          `
+          : `
+            <path d="M3 3L21 21"/>
+            <path d="M10.6 10.7a2 2 0 0 0 2.7 2.7"/>
+            <path d="M9.9 5.2A11 11 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3 3.8"/>
+            <path d="M6.2 6.2C3.5 8.1 2 12 2 12s4 7 10 7a10 10 0 0 0 5.8-1.8"/>
+          `
+      }
+    </svg>
+  `;
+});
+
+// Dashboard settings — avatar upload
+document.addEventListener('change', (event) => {
+  const input = event.target;
+
+  if (input.id !== 'dashboard-avatar-input') return;
+
+  const file = input.files?.[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith('image/')) {
+    alert('Please select an image.');
+    input.value = '';
+    return;
+  }
+
+  if (file.size > 2 * 1024 * 1024) {
+    alert('Image size must not exceed 2 MB.');
+    input.value = '';
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    const avatar = document.querySelector('.dashboard-settings-avatar');
+
+    if (!avatar) return;
+
+    const image = document.createElement('img');
+
+    image.src = reader.result;
+    image.alt = 'Profile photo';
+
+    avatar.replaceChildren(image);
+  };
+
+  reader.readAsDataURL(file);
+});
+
+// Dashboard settings — save user profile
+document.addEventListener('submit', (event) => {
+  const form = event.target;
+
+  if (!form.matches('.dashboard-settings-form')) return;
+
+  event.preventDefault();
+
+  const name = form.elements.name.value.trim();
+  const email = form.elements.email.value.trim();
+  const password = form.elements.password.value;
+
+  const avatarImage = form.querySelector('.dashboard-settings-avatar img');
+
+  const avatar = avatarImage ? avatarImage.getAttribute('src') : null;
+
+  if (!name || !email) {
+    alert('Please fill in all required fields.');
+    return;
+  }
+
+  if (avatar && !/^data:image\/(?:png|jpeg|webp|gif);base64,/i.test(avatar)) {
+    alert('Unsupported image format.');
+    return;
+  }
+
+  try {
+    saveUserProfile({
+      name,
+      email,
+      avatar,
+    });
+
+    if (password) {
+      alert('Profile saved. Password change requires backend integration.');
+    }
+
+    renderPage();
+  } catch (error) {
+    console.error('Failed to save profile:', error);
+    alert('Failed to save profile. Please try again.');
+  }
+});
+
+// Dashboard — Log out modal
+
+function openDashboardLogout() {
+  if (document.querySelector('.dashboard-logout-overlay')) {
+    return;
+  }
+
+  const menu = document.querySelector('.dashboard-user-menu');
+  const userButton = document.querySelector('.dashboard-user-button');
+
+  if (menu) {
+    menu.hidden = true;
+  }
+
+  if (userButton) {
+    userButton.setAttribute('aria-expanded', 'false');
+  }
+
+  document.body.insertAdjacentHTML('beforeend', renderDashboardLogout());
+
+  document.body.style.overflow = 'hidden';
+
+  document.querySelector('.dashboard-logout-cancel')?.focus();
+}
+
+function closeDashboardLogout() {
+  const overlay = document.querySelector('.dashboard-logout-overlay');
+
+  if (!overlay) return;
+
+  overlay.remove();
+
+  document.body.style.overflow = '';
+
+  document.querySelector('.dashboard-user-button')?.focus();
+}
+
+document.addEventListener('click', (event) => {
+  if (event.target.closest('.dashboard-logout-button')) {
+    openDashboardLogout();
+    return;
+  }
+
+  if (
+    event.target.closest('.dashboard-logout-close') ||
+    event.target.closest('.dashboard-logout-cancel') ||
+    event.target.matches('.dashboard-logout-overlay')
+  ) {
+    closeDashboardLogout();
+    return;
+  }
+
+  if (event.target.closest('.dashboard-logout-confirm')) {
+    closeDashboardLogout();
+
+    window.history.pushState({}, '', '/');
+
+    renderPage();
+
+    window.scrollTo(0, 0);
+  }
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    closeDashboardLogout();
+  }
+});
+
+window.addEventListener('popstate', closeDashboardLogout);
