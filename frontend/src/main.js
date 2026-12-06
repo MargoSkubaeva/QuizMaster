@@ -9,6 +9,9 @@ import { renderDashboardQuizCard } from './components/dashboard-quiz-card.js';
 import { renderDashboardSettings } from './pages/dashboard-settings.js';
 import { saveUserProfile } from './data/user-profile.js';
 import { renderDashboardLogout } from './modals/dashboard-logout.js';
+import { renderDiscover, initDiscoverPage } from './pages/discover.js';
+import { renderFavoriteQuizzes, initFavoriteQuizzesPage } from './pages/favorite-quizzes.js';
+import { toggleFavoriteQuiz } from './data/favorites.js';
 
 import {
   renderQuiz,
@@ -35,6 +38,8 @@ const routes = {
   '/dashboard': renderDashboardHome,
   '/passed-quizzes': renderDashboardPassed,
   '/settings': renderDashboardSettings,
+  '/discover': renderDiscover,
+  '/favorites': renderFavoriteQuizzes,
 };
 
 // Render the current page
@@ -45,6 +50,13 @@ function renderPage() {
   const page = routes[path] || renderHome;
 
   document.querySelector('#app').innerHTML = page();
+
+if (path === '/discover') {
+  if (path === '/favorites') {
+  initFavoriteQuizzesPage();
+}
+  initDiscoverPage();
+}
 
   const navLinks = document.querySelectorAll('.main-nav a');
 
@@ -946,3 +958,35 @@ document.addEventListener('keydown', (event) => {
 });
 
 window.addEventListener('popstate', closeDashboardLogout);
+
+// Discover & Favorite — додавання / видалення з обраного
+document.addEventListener('click', (event) => {
+  const favBtn = event.target.closest('.discover-card-favorite');
+  if (!favBtn) return;
+
+  const quizId = favBtn.dataset.quizId || favBtn.dataset.favoriteId;
+  if (!quizId) return;
+
+  const isNowFav = toggleFavoriteQuiz(quizId);
+
+  favBtn.classList.toggle('active', isNowFav);
+  favBtn.setAttribute('aria-pressed', String(isNowFav));
+  favBtn.setAttribute(
+    'aria-label',
+    isNowFav ? 'Remove from favorites' : 'Add to favorites'
+  );
+
+  const svg = favBtn.querySelector('svg');
+  if (svg) {
+    svg.setAttribute('fill', isNowFav ? '#ffffff' : 'none');
+  }
+
+  if (document.querySelector('.favorite-page') && !isNowFav) {
+    favBtn.closest('.discover-quiz-card')?.remove();
+    const grid = document.getElementById('favorite-quiz-grid');
+    if (grid && !grid.children.length) {
+      grid.innerHTML =
+        '<p style="color: #999; grid-column: 1 / -1;">No favorite quizzes yet.</p>';
+    }
+  }
+});

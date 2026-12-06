@@ -62,10 +62,10 @@ export function renderDashboardQuizCard() {
           class="dashboard-card-rating"
           aria-label="Rating: 4 out of 5"
         >
-          <span>★</span>
-          <span>★</span>
-          <span>★</span>
-          <span>★</span>
+          <span> </span>
+          <span> </span>
+          <span> </span>
+          <span> </span>
           <span class="dashboard-star-empty">★</span>
         </div>
 
