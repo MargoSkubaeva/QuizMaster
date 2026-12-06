@@ -10,8 +10,12 @@ import { renderDashboardSettings } from './pages/dashboard-settings.js';
 import { saveUserProfile } from './data/user-profile.js';
 import { renderDashboardLogout } from './modals/dashboard-logout.js';
 import { renderDiscover, initDiscoverPage } from './pages/discover.js';
-import { renderFavoriteQuizzes, initFavoriteQuizzesPage } from './pages/favorite-quizzes.js';
+import {
+  renderFavoriteQuizzes,
+  initFavoriteQuizzesPage,
+} from './pages/favorite-quizzes.js';
 import { toggleFavoriteQuiz } from './data/favorites.js';
+import { renderMyQuizzes, initMyQuizzesPage } from './pages/my-quizzes.js';
 
 import {
   renderQuiz,
@@ -40,6 +44,7 @@ const routes = {
   '/settings': renderDashboardSettings,
   '/discover': renderDiscover,
   '/favorites': renderFavoriteQuizzes,
+  '/my-quizzes': renderMyQuizzes,
 };
 
 // Render the current page
@@ -51,12 +56,17 @@ function renderPage() {
 
   document.querySelector('#app').innerHTML = page();
 
-if (path === '/discover') {
+  if (path === '/discover') {
+    initDiscoverPage();
+  }
+
   if (path === '/favorites') {
-  initFavoriteQuizzesPage();
-}
-  initDiscoverPage();
-}
+    initFavoriteQuizzesPage();
+  }
+
+  if (path === '/my-quizzes') {
+    initMyQuizzesPage();
+  }
 
   const navLinks = document.querySelectorAll('.main-nav a');
 
