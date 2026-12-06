@@ -1,0 +1,325 @@
+/* ==========================================
+   DISCOVER PAGE — FIGMA DESKTOP STYLE
+========================================== */
+
+.discover-main {
+  padding-top: 60px;
+  padding-bottom: 80px;
+}
+
+/* Панель пошуку та фільтрів */
+.discover-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+  margin-bottom: 20px;
+}
+
+.discover-search,
+.discover-filter,
+.discover-filter-btn {
+  height: 40px;
+  padding: 0 18px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 24px;
+  background-color: transparent;
+  color: #f4f4f4;
+  font-family: 'Gilroy', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.discover-search {
+  width: 240px;
+  padding-left: 40px;
+  background-image: url('./assets/icons/search.svg');
+  background-repeat: no-repeat;
+  background-position: 14px center;
+  background-size: 16px 16px;
+}
+
+.discover-search::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.discover-search:focus,
+.discover-filter:focus,
+.discover-filter-btn:hover {
+  border-color: rgba(255, 255, 255, 0.65);
+}
+
+.discover-filter {
+  min-width: 145px;
+  padding-right: 28px;
+  cursor: pointer;
+}
+
+.discover-filter option {
+  background: #1e1e1e;
+  color: #ffffff;
+}
+
+.discover-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.discover-filter-icon {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  background-image: url('./assets/icons/filter.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+/* Синій дропдаун Themes */
+.discover-dropdown {
+  position: relative;
+}
+
+.discover-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 160px;
+  padding: 12px 14px;
+  background: #205bf1;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 20;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  cursor: default;
+}
+
+.discover-dropdown-menu[hidden] {
+  display: none;
+}
+
+.discover-dropdown-item,
+.discover-dropdown-item input[type='checkbox'] {
+  cursor: pointer;
+}
+
+.discover-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffffff;
+  font-size: 13px;
+}
+
+/* Один горизонтальний рядок: Result зліва, Rating справа */
+.discover-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.discover-results {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Gilroy', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0.01em;
+}
+
+.discover-results-count {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.discover-rating-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 13px;
+}
+
+.discover-rating-stars {
+  display: flex;
+  gap: 6px;
+}
+
+.discover-rating-star {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  background-image: url('./assets/icons/star.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  filter: brightness(0) invert(1);
+  opacity: 0.25;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.discover-rating-star.active,
+.discover-rating-star:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* Сітка карток (Desktop: 4 колонки) */
+.discover-quiz-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* Картка вікторини як у Figma */
+.discover-quiz-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-width: 0;
+  height: 310px;
+  padding: 24px;
+  background: #1a1a1a;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  color: #ffffff;
+  font-family: 'Gilroy', sans-serif;
+}
+
+.discover-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.discover-card-users {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.discover-users-icon {
+  display: inline-block;
+  width: 18px;
+  height: 16px;
+  background-image: url('./assets/icons/users.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.discover-card-favorite {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.discover-heart-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  background-image: url('./assets/icons/heart.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  transition: transform 0.2s ease;
+}
+
+.discover-card-favorite:hover .discover-heart-icon {
+  transform: scale(1.12);
+}
+
+.discover-card-favorite.active .discover-heart-icon {
+  filter: brightness(0) saturate(100%) invert(30%) sepia(95%)
+    saturate(3000%) hue-rotate(220deg);
+}
+
+.discover-card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: 32px;
+}
+
+.discover-card-category {
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.discover-card-title {
+  margin: 0 0 14px;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Чисті зірочки star.svg без накладання тексту */
+.discover-card-rating {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.discover-card-rating span {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  font-size: 0;
+  color: transparent;
+  background-image: url('./assets/icons/star.svg');
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  filter: brightness(0) invert(1);
+  opacity: 0.25;
+}
+
+.discover-card-rating .filled {
+  opacity: 1;
+}
+
+.discover-card-start {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 36px;
+  margin: 24px auto 0;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 40px;
+  background: transparent;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.discover-card-start:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #ffffff;
+}

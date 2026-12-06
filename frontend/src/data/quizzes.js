@@ -1,0 +1,58 @@
+export const quizzes = [
+  {
+    id: 1,
+    title: 'General Science',
+    category: 'Science',
+    users: 485,
+    rating: 5,
+  },
+  {
+    id: 2,
+    title: 'World Geography',
+    category: 'Geography',
+    users: 468,
+    rating: 5,
+  },
+  {
+    id: 3,
+    title: 'History Challenge',
+    category: 'History',
+    users: 485,
+    rating: 4,
+  },
+  {
+    id: 4,
+    title: 'English Grammar',
+    category: 'Education',
+    users: 455,
+    rating: 5,
+  },
+  {
+    id: 5,
+    title: 'Animal Kingdom',
+    category: 'Nature',
+    users: 465,
+    rating: 5,
+  },
+  {
+    id: 6,
+    title: 'Space Exploration',
+    category: 'Science',
+    users: 442,
+    rating: 4,
+  },
+  {
+    id: 7,
+    title: 'World Capitals',
+    category: 'Geography',
+    users: 476,
+    rating: 5,
+  },
+  {
+    id: 8,
+    title: 'Mathematics Quiz',
+    category: 'Education',
+    users: 446,
+    rating: 4,
+  },
+];
