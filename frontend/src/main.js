@@ -16,6 +16,10 @@ import {
 } from './pages/favorite-quizzes.js';
 import { toggleFavoriteQuiz } from './data/favorites.js';
 import { renderMyQuizzes, initMyQuizzesPage } from './pages/my-quizzes.js';
+import {
+  renderCreateQuiz,
+  initCreateQuizPage,
+} from './pages/create-quiz.js';
 
 import {
   renderQuiz,
@@ -45,6 +49,7 @@ const routes = {
   '/discover': renderDiscover,
   '/favorites': renderFavoriteQuizzes,
   '/my-quizzes': renderMyQuizzes,
+  '/create-quiz': renderCreateQuiz,
 };
 
 // Render the current page
@@ -64,10 +69,13 @@ function renderPage() {
     initFavoriteQuizzesPage();
   }
 
-  if (path === '/my-quizzes') {
+    if (path === '/my-quizzes') {
     initMyQuizzesPage();
   }
 
+  if (path === '/create-quiz') {
+    initCreateQuizPage();
+  }
   const navLinks = document.querySelectorAll('.main-nav a');
 
   navLinks.forEach((link) => {
