@@ -323,3 +323,10 @@
   background: rgba(255, 255, 255, 0.1);
   border-color: #ffffff;
 }
+
+/* LOAD MORE — DISCOVER AND FAVORITES */
+
+#discover-load-more[hidden],
+#favorite-load-more[hidden] {
+  display: none !important;
+}

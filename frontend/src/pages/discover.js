@@ -2,8 +2,11 @@ import { renderDashboardHeader } from '../components/dashboard-header.js';
 import { renderDiscoverQuizCard } from '../components/discover-quiz-card.js';
 import { quizzes } from '../data/quizzes.js';
 import '../discover.css';
+const PAGE_SIZE = 4;
 
-const allCategories = [...new Set(quizzes.map((q) => q.category).filter(Boolean))];
+const allCategories = [
+  ...new Set(quizzes.map((q) => q.category).filter(Boolean)),
+];
 
 export function renderDiscover() {
   return `
@@ -88,7 +91,10 @@ export function renderDiscover() {
         </div>
 
         <div class="discover-quiz-grid" id="discover-quiz-grid">
-          ${quizzes.map((quiz) => renderDiscoverQuizCard(quiz)).join('')}
+          ${quizzes
+            .slice(0, PAGE_SIZE)
+            .map((quiz) => renderDiscoverQuizCard(quiz))
+            .join('')}
         </div>
 
         <div class="dashboard-load-more-wrapper">
@@ -115,6 +121,9 @@ export function initDiscoverPage() {
   if (!grid) return;
 
   let selectedRating = 0;
+  let visibleCount = PAGE_SIZE;
+
+  const loadMoreButton = document.getElementById('discover-load-more');
 
   themesBtn?.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -122,7 +131,11 @@ export function initDiscoverPage() {
   });
 
   document.addEventListener('click', (e) => {
-    if (themesMenu && !themesMenu.hidden && !e.target.closest('#discover-themes-dropdown')) {
+    if (
+      themesMenu &&
+      !themesMenu.hidden &&
+      !e.target.closest('#discover-themes-dropdown')
+    ) {
       themesMenu.hidden = true;
     }
   });
@@ -146,17 +159,25 @@ export function initDiscoverPage() {
       const matchesTheme =
         selectedThemes.length === 0 || selectedThemes.includes(quiz.category);
 
-      const matchesRating = !selectedRating || (quiz.rating || 0) >= selectedRating;
+      const matchesRating =
+        !selectedRating || (quiz.rating || 0) >= selectedRating;
 
       return matchesSearch && matchesAudience && matchesTheme && matchesRating;
     });
 
     grid.innerHTML = filtered.length
-      ? filtered.map((quiz) => renderDiscoverQuizCard(quiz)).join('')
+      ? filtered
+          .slice(0, visibleCount)
+          .map((quiz) => renderDiscoverQuizCard(quiz))
+          .join('')
       : '<p style="color: #999; grid-column: 1 / -1;">No quizzes found.</p>';
 
+    if (loadMoreButton) {
+      loadMoreButton.hidden = visibleCount >= filtered.length;
+    }
+
     if (countEl) countEl.textContent = filtered.length;
-const hasFilters = Boolean(
+    const hasFilters = Boolean(
       query || audience || selectedThemes.length || selectedRating
     );
 
@@ -166,27 +187,50 @@ const hasFilters = Boolean(
 
     if (summaryEl) {
       if (!hasFilters) {
-        summaryEl.textContent = '(For adults, themes: Cinema, Science, Literature)';
+        summaryEl.textContent =
+          '(For adults, themes: Cinema, Science, Literature)';
       } else {
         const parts = [];
-        if (audience) parts.push(audience === 'adults' ? 'For adults' : 'For children');
-        if (selectedThemes.length) parts.push(`themes: ${selectedThemes.join(', ')}`);
+        if (audience)
+          parts.push(audience === 'adults' ? 'For adults' : 'For children');
+        if (selectedThemes.length)
+          parts.push(`themes: ${selectedThemes.join(', ')}`);
         if (selectedRating) parts.push(`rating: ${selectedRating}+`);
-        summaryEl.textContent = parts.length ? `(${parts.join(', ')})` : '(All quizzes)';
+        summaryEl.textContent = parts.length
+          ? `(${parts.join(', ')})`
+          : '(All quizzes)';
       }
     }
     if (summaryEl) {
       const parts = [];
-      if (audience) parts.push(audience === 'adults' ? 'For adults' : 'For children');
-      if (selectedThemes.length) parts.push(`themes: ${selectedThemes.join(', ')}`);
+      if (audience)
+        parts.push(audience === 'adults' ? 'For adults' : 'For children');
+      if (selectedThemes.length)
+        parts.push(`themes: ${selectedThemes.join(', ')}`);
       if (selectedRating) parts.push(`rating: ${selectedRating}+`);
-      summaryEl.textContent = parts.length ? `(${parts.join(', ')})` : '(All quizzes)';
+      summaryEl.textContent = parts.length
+        ? `(${parts.join(', ')})`
+        : '(All quizzes)';
     }
   }
 
-  searchInput?.addEventListener('input', applyFilters);
-  audienceSelect?.addEventListener('change', applyFilters);
-  themeCheckboxes.forEach((cb) => cb.addEventListener('change', applyFilters));
+  function resetAndApplyFilters() {
+    visibleCount = PAGE_SIZE;
+    applyFilters();
+  }
+
+  searchInput?.addEventListener('input', resetAndApplyFilters);
+
+  audienceSelect?.addEventListener('change', resetAndApplyFilters);
+
+  themeCheckboxes.forEach((cb) =>
+    cb.addEventListener('change', resetAndApplyFilters)
+  );
+
+  loadMoreButton?.addEventListener('click', () => {
+    visibleCount += PAGE_SIZE;
+    applyFilters();
+  });
 
   ratingStars.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -194,10 +238,15 @@ const hasFilters = Boolean(
       selectedRating = selectedRating === value ? 0 : value;
 
       ratingStars.forEach((s) => {
-        s.classList.toggle('active', Number(s.dataset.rating) <= selectedRating);
+        s.classList.toggle(
+          'active',
+          Number(s.dataset.rating) <= selectedRating
+        );
       });
 
-      applyFilters();
+      resetAndApplyFilters();
     });
   });
+
+  applyFilters();
 }
