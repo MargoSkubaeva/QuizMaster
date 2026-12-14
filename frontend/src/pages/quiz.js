@@ -4,13 +4,81 @@ export function renderQuiz() {
 
       <!-- HEADER -->
       <header class="header quiz-header">
-        <a href="/" class="logo">QuizMaster</a>
+      <a href="/" class="logo">QuizMaster</a>
 
-        <nav class="auth-nav" aria-label="Account">
-          <button class="btn-register">Register</button>
-          <button class="btn-login">Login</button>
-        </nav>
-      </header>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="/adults">For Adults</a>
+        <a href="/children">For Children</a>
+      </nav>
+
+      <nav class="auth-nav" aria-label="Account">
+        <button class="btn-register">Register</button>
+        <button class="btn-login">Login</button>
+      </nav>
+      <button
+  class="mobile-menu-toggle"
+  type="button"
+  aria-label="Open menu"
+  aria-expanded="false"
+  aria-controls="mobile-menu"
+  hidden
+>
+  <svg
+    width="32"
+    height="32"
+    viewBox="0 0 32 32"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M4 7H28M4 13H28M4 19H28M4 25H28"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+    />
+  </svg>
+</button>
+
+    </header>
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <div class="mobile-menu-header">
+    <a href="/" class="logo">QuizMaster</a>
+
+    <button
+      class="mobile-menu-close"
+      type="button"
+      aria-label="Close menu"
+    >
+      <svg
+        width="32"
+        height="32"
+        viewBox="0 0 32 32"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M8 8L24 24M24 8L8 24"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </svg>
+    </button>
+  </div>
+
+  <nav class="mobile-menu-nav" aria-label="Mobile navigation">
+    <a href="/adults">For Adults</a>
+    <a href="/children">For Children</a>
+  </nav>
+
+  <div class="mobile-menu-auth">
+    <button class="btn-register" type="button">Register</button>
+    <button class="btn-login" type="button">Login</button>
+  </div>
+</div>
+
+    <!-- MAIN PAGE -->
+
 
       <!-- QUIZ START SCREEN -->
       <main class="quiz-main">

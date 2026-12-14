@@ -16,10 +16,7 @@ import {
 } from './pages/favorite-quizzes.js';
 import { toggleFavoriteQuiz } from './data/favorites.js';
 import { renderMyQuizzes, initMyQuizzesPage } from './pages/my-quizzes.js';
-import {
-  renderCreateQuiz,
-  initCreateQuizPage,
-} from './pages/create-quiz.js';
+import { renderCreateQuiz, initCreateQuizPage } from './pages/create-quiz.js';
 
 import {
   renderQuiz,
@@ -30,12 +27,12 @@ import {
 } from './pages/quiz.js';
 
 import { quizQuestions } from './data/quiz-questions.js';
-
 import { renderLogin } from './modals/login.js';
 import { renderRegister } from './modals/register.js';
 import { renderRestorePassword } from './modals/restore-password.js';
 import { renderRestorePasswordDone } from './modals/restore-password-done.js';
 import { renderNewPassword } from './modals/new-password.js';
+import './mobile.css';
 
 // Pages and routes
 const routes = {
@@ -60,6 +57,7 @@ function renderPage() {
   const page = routes[path] || renderHome;
 
   document.querySelector('#app').innerHTML = page();
+  initMobileNavigation();
 
   if (path === '/discover') {
     initDiscoverPage();
@@ -69,7 +67,7 @@ function renderPage() {
     initFavoriteQuizzesPage();
   }
 
-    if (path === '/my-quizzes') {
+  if (path === '/my-quizzes') {
     initMyQuizzesPage();
   }
 
@@ -290,13 +288,15 @@ document.addEventListener('click', (event) => {
   }
 
   // Open Login
-  if (event.target.closest('.header .btn-login')) {
+  if (event.target.closest('.header .btn-login, .mobile-menu .btn-login')) {
     openAuthModal('login');
     return;
   }
 
   // Open Register
-  if (event.target.closest('.header .btn-register')) {
+  if (
+    event.target.closest('.header .btn-register, .mobile-menu .btn-register')
+  ) {
     openAuthModal('register');
     return;
   }
@@ -979,7 +979,7 @@ window.addEventListener('popstate', closeDashboardLogout);
 
 // Discover & Favorite — додавання / видалення з обраного
 document.addEventListener('click', (event) => {
-  const favBtn = event.target.closest('.discover-card-favorite');
+  const favBtn = event.target.closest('.discover-card-favorite, .card-heart');
   if (!favBtn) return;
 
   const quizId = favBtn.dataset.quizId || favBtn.dataset.favoriteId;
@@ -1007,4 +1007,87 @@ document.addEventListener('click', (event) => {
         '<p style="color: #999; grid-column: 1 / -1;">No favorite quizzes yet.</p>';
     }
   }
+});
+
+// Mobile navigation
+
+function setMobileMenu(isOpen) {
+  const menu = document.querySelector('#mobile-menu');
+  const toggle = document.querySelector('.mobile-menu-toggle');
+
+  if (!menu || !toggle) return;
+
+  menu.hidden = !isOpen;
+  toggle.setAttribute('aria-expanded', String(isOpen));
+
+  if (isOpen) {
+    menu.querySelector('.mobile-menu-close')?.focus();
+  }
+}
+
+function initMobileNavigation() {
+  const toggle = document.querySelector('.mobile-menu-toggle');
+
+  if (!toggle) return;
+
+  const isMobile = window.matchMedia('(max-width: 767px)').matches;
+
+  toggle.hidden = !isMobile;
+
+  if (!isMobile) {
+    setMobileMenu(false);
+  }
+}
+
+document.addEventListener('click', (event) => {
+  if (event.target.closest('.mobile-menu-toggle')) {
+    setMobileMenu(true);
+    return;
+  }
+
+  if (event.target.closest('.mobile-menu-close')) {
+    setMobileMenu(false);
+    document.querySelector('.mobile-menu-toggle')?.focus();
+    return;
+  }
+
+  if (
+    event.target.closest('.mobile-menu-nav a') ||
+    event.target.closest('.mobile-menu-auth button')
+  ) {
+    setMobileMenu(false);
+  }
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    const menu = document.querySelector('#mobile-menu');
+
+    if (menu && !menu.hidden) {
+      setMobileMenu(false);
+      document.querySelector('.mobile-menu-toggle')?.focus();
+    }
+  }
+});
+
+window.addEventListener('resize', initMobileNavigation);
+
+// Public category pages — Load more
+
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('.btn-load-more');
+
+  if (!button) return;
+
+  const section = button.closest('.category-section');
+
+  if (!section) return;
+
+  const hiddenCards = [...section.querySelectorAll('.quiz-card[hidden]')];
+
+  hiddenCards.slice(0, 4).forEach((card) => {
+    card.hidden = false;
+  });
+
+  button.hidden = !section.querySelector('.quiz-card[hidden]');
 });
