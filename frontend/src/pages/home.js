@@ -1,3 +1,4 @@
+import { isFavoriteQuiz } from '../data/favorites.js';
 export function renderHome() {
   return `
     <!-- HEADER -->
@@ -13,7 +14,67 @@ export function renderHome() {
         <button class="btn-register">Register</button>
         <button class="btn-login">Login</button>
       </nav>
+      <button
+  class="mobile-menu-toggle"
+  type="button"
+  aria-label="Open menu"
+  aria-expanded="false"
+  aria-controls="mobile-menu"
+  hidden
+>
+  <svg
+    width="32"
+    height="32"
+    viewBox="0 0 32 32"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M4 7H28M4 13H28M4 19H28M4 25H28"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+    />
+  </svg>
+</button>
+
     </header>
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <div class="mobile-menu-header">
+    <a href="/" class="logo">QuizMaster</a>
+
+    <button
+      class="mobile-menu-close"
+      type="button"
+      aria-label="Close menu"
+    >
+      <svg
+        width="32"
+        height="32"
+        viewBox="0 0 32 32"
+        fill="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M8 8L24 24M24 8L8 24"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        />
+      </svg>
+    </button>
+  </div>
+
+  <nav class="mobile-menu-nav" aria-label="Mobile navigation">
+    <a href="/adults">For Adults</a>
+    <a href="/children">For Children</a>
+  </nav>
+
+  <div class="mobile-menu-auth">
+    <button class="btn-register" type="button">Register</button>
+    <button class="btn-login" type="button">Login</button>
+  </div>
+</div>
 
     <!-- MAIN PAGE -->
     <main class="main-page">
@@ -135,25 +196,41 @@ export function renderHome() {
 }
 
 function renderQuizCards() {
+  const quizId = 1;
+  const isFavorite = isFavoriteQuiz(quizId);
+
   return Array.from(
     { length: 4 },
     (_, index) => `
     <div class="quiz-card ${index === 0 ? 'active' : ''}">
       <div class="card-top">
-                <div class="card-users">
+        <div class="card-users">
           <span class="home-users-icon" aria-hidden="true"></span>
           <span class="users-count">485</span>
         </div>
-        <button class="card-heart" type="button" aria-label="Add to favorites">
+
+        <button
+          class="card-heart ${isFavorite ? 'active' : ''}"
+          type="button"
+          data-quiz-id="${quizId}"
+          aria-label="${
+            isFavorite ? 'Remove from favorites' : 'Add to favorites'
+          }"
+          aria-pressed="${isFavorite}"
+        >
           <span class="home-heart-icon" aria-hidden="true"></span>
         </button>
       </div>
+
       <div class="card-content">
         <span class="card-theme">Themes</span>
         <h3>General Science</h3>
         <div class="card-stars">★★★★☆</div>
       </div>
-      <button class="btn-start" onclick="window.location.href='/quiz'">Start</button>
+
+      <button class="btn-start" onclick="window.location.href='/quiz'">
+        Start
+      </button>
     </div>
   `
   ).join('');
