@@ -1905,3 +1905,223 @@ box-shadow: none;
     padding-top: 32px;
   }
 }
+
+/* MOBILE — DASHBOARD HEADER */
+
+@media (max-width: 767px) {
+  .dashboard-header {
+    box-sizing: border-box;
+    width: 100%;
+    height: 64px;
+    margin: 0;
+    padding: 0 20px;
+    top: 0;
+  }
+
+  .dashboard-header .dashboard-logo {
+    font-size: 24px;
+    line-height: 24px;
+  }
+
+  .dashboard-header .dashboard-nav,
+  .dashboard-header .dashboard-user {
+    display: none;
+  }
+
+  .dashboard-header .dashboard-mobile-menu-toggle:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #f4f4f4;
+    cursor: pointer;
+  }
+
+  .dashboard-mobile-menu .mobile-menu-nav {
+    gap: 24px;
+  }
+
+  .dashboard-mobile-menu .mobile-menu-nav button {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #f4f4f4;
+    font: inherit;
+    font-size: 24px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+}
+/* MOBILE — DASHBOARD HOME */
+
+@media (max-width: 767px) {
+  .dashboard-page {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    width: calc(100% - 40px);
+    max-width: none;
+    height: 64px;
+    margin: 0 20px;
+    padding: 0;
+    top: 0;
+  }
+
+  .dashboard-header .dashboard-logo {
+    display: block;
+    position: static;
+    font-size: 24px;
+    line-height: 24px;
+  }
+
+  .dashboard-header .dashboard-nav,
+  .dashboard-header .dashboard-user {
+    display: none;
+  }
+
+  .dashboard-header .dashboard-mobile-menu-toggle:not([hidden]) {
+    display: flex;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+
+  .dashboard-main {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 36px 20px 60px;
+  }
+
+    .dashboard-heading {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 32px;
+  }
+
+  .dashboard-title {
+    max-width: 100%;
+    font-size: 32px;
+  }
+
+  .dashboard-create-button {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .dashboard-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .dashboard-profile-card {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 360px;
+    padding: 28px 24px;
+  }
+
+  .dashboard-profile-user,
+  .dashboard-profile-stats {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .dashboard-passed-section {
+    width: 100%;
+    min-width: 0;
+  }
+
+    .dashboard-section-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+    margin-bottom: 24px;
+  }
+
+  .dashboard-section-heading h2 {
+    font-size: 22px;
+    line-height: 28px;
+  }
+
+  .dashboard-quiz-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    width: 100%;
+    min-width: 0;
+  }
+    .dashboard-page .dashboard-quiz-grid > .dashboard-quiz-card:nth-child(3) {
+    display: none;
+  }
+
+  .dashboard-quiz-card {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+
+
+/* MOBILE — LAST PASSED QUIZZES */
+
+@media (max-width: 767px) {
+  .dashboard-page .dashboard-passed-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    width: 100%;
+  }
+
+  .dashboard-page .dashboard-passed-grid .dashboard-quiz-card {
+    box-sizing: border-box;
+    width: 100%;
+    height: 364px;
+  }
+
+  .dashboard-page .dashboard-load-more-wrapper {
+    margin-top: 32px;
+  }
+}
+
+  .dashboard-page:not(.create-quiz-page) .dashboard-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .dashboard-page:not(.create-quiz-page) .dashboard-title {
+    white-space: nowrap;
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  .dashboard-page:not(.create-quiz-page) .dashboard-create-button {
+    align-self: flex-start;
+  }

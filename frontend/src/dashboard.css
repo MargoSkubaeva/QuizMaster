@@ -944,3 +944,7 @@
 .dashboard-logout-cancel:hover {
   color: #205bf1;
 }
+
+.dashboard-card-rating img.dashboard-star-empty {
+  opacity: 0.4 !important;
+}

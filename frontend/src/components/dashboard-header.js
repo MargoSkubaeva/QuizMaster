@@ -48,6 +48,30 @@ export function renderDashboardHeader(activePage = 'home') {
           .join('')}
       </nav>
 
+            <button
+        class="mobile-menu-toggle dashboard-mobile-menu-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        hidden
+      >
+        <svg
+          width="32"
+          height="32"
+          viewBox="0 0 32 32"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M4 7H28M4 13H28M4 19H28M4 25H28"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+
       <div class="dashboard-user">
 
         <button
@@ -137,5 +161,36 @@ export function renderDashboardHeader(activePage = 'home') {
       </div>
 
     </header>
+        <div class="mobile-menu dashboard-mobile-menu" id="mobile-menu" hidden>
+      <div class="mobile-menu-header">
+        <a href="/dashboard" class="logo">QuizMaster</a>
+
+        <button
+          class="mobile-menu-close"
+          type="button"
+          aria-label="Close menu"
+        >
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path
+              d="M8 8L24 24M24 8L8 24"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="mobile-menu-nav" aria-label="Dashboard mobile navigation">
+        <a href="/dashboard">Home</a>
+        <a href="/discover">Discover</a>
+        <a href="/favorites">Favorite quize</a>
+        <a href="/my-quizzes">My quize</a>
+        <a href="/settings">Settings</a>
+        <button type="button" class="dashboard-logout-button">
+          Log out
+        </button>
+      </nav>
+    </div>
   `;
 }

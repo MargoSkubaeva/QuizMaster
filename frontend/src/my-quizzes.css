@@ -294,3 +294,53 @@
   font-size: 18px;
   text-align: center;
 }
+
+
+/* MOBILE — MY QUIZZES */
+
+@media (max-width: 767px) {
+  .my-quizzes-page .my-quizzes-main {
+    width: 100%;
+    max-width: none;
+    padding: 36px 20px 60px;
+  }
+
+  .my-quizzes-page .my-quizzes-toolbar {
+    width: 100%;
+    margin-top: 24px;
+    margin-bottom: 24px;
+  }
+
+  .my-quizzes-page .discover-search {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .my-quizzes-page .my-quizzes-grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 20px;
+  }
+
+    .my-quizzes-page .my-quiz-card {
+    width: 100%;
+    max-width: 335px;
+    height: 364px;
+    padding: 25px;
+    border-radius: 20px;
+    justify-self: center;
+  }
+
+  .my-quizzes-page .discover-card-content {
+    left: 24px;
+    right: 24px;
+  }
+
+  .my-quizzes-page .my-quiz-dropdown {
+    right: 0;
+    max-width: calc(100vw - 80px);
+  }
+
+  .my-quizzes-page .dashboard-load-more-wrapper {
+    margin-top: 32px;
+  }
+}

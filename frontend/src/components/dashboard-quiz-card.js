@@ -1,3 +1,4 @@
+import starIcon from '../assets/icons/star.svg';
 export function renderDashboardQuizCard() {
   return `
     <article class="dashboard-quiz-card">
@@ -58,15 +59,15 @@ export function renderDashboardQuizCard() {
           General Science
         </h3>
 
-        <div
+            <div
           class="dashboard-card-rating"
           aria-label="Rating: 4 out of 5"
         >
-          <span> </span>
-          <span> </span>
-          <span> </span>
-          <span> </span>
-          <span class="dashboard-star-empty">★</span>
+          <img src="${starIcon}" alt="" />
+          <img src="${starIcon}" alt="" />
+          <img src="${starIcon}" alt="" />
+          <img src="${starIcon}" alt="" />
+          <img class="dashboard-star-empty" src="${starIcon}" alt="" />
         </div>
 
         <p class="dashboard-card-result">

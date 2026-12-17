@@ -435,3 +435,129 @@
 .create-quiz-answer input[type="radio"] {
   flex-shrink: 0;
 }
+
+
+/* MOBILE — CREATE QUIZ */
+
+@media (max-width: 767px) {
+  .create-quiz-page {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .create-quiz-main {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 36px 20px 60px;
+  }
+
+  .create-quiz-heading {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 28px;
+  }
+
+  .create-quiz-heading .dashboard-title {
+    min-width: 0;
+    font-size: 28px;
+  }
+
+  .create-quiz-save {
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 0 18px;
+  }
+
+  .create-quiz-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+  }
+
+  .create-quiz-questions,
+  .create-quiz-editor,
+  .create-quiz-settings {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .create-quiz-questions,
+  .create-quiz-settings {
+    padding: 20px;
+  }
+
+  .create-quiz-question-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .create-quiz-question-item {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: 10px;
+    gap: 8px;
+    font-size: 14px;
+  }
+
+  .create-quiz-add-question {
+    margin-top: 16px;
+  }
+
+  .create-quiz-title-field {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+
+  .create-quiz-question-card {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 20px;
+  }
+
+  .create-quiz-question-card-header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .create-quiz-question-field textarea {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .create-quiz-image-field input[type="file"] {
+    width: 100%;
+    min-width: 0;
+    font-size: 13px;
+  }
+
+  .create-quiz-answer {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .create-quiz-answer input[type="text"] {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .create-quiz-settings {
+    margin-top: 0;
+  }
+}
