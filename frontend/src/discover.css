@@ -323,3 +323,122 @@
   background: rgba(255, 255, 255, 0.1);
   border-color: #ffffff;
 }
+
+/* LOAD MORE — DISCOVER AND FAVORITES */
+
+#discover-load-more[hidden],
+#favorite-load-more[hidden] {
+  display: none !important;
+}
+/* MOBILE — DISCOVER */
+
+@media (max-width: 767px) {
+  .discover-page {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .discover-main {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 36px 20px 60px;
+  }
+
+    .discover-page .dashboard-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    width: 100%;
+    margin-bottom: 28px;
+  }
+
+  .discover-page .dashboard-title {
+    max-width: 100%;
+    font-size: 32px;
+  }
+
+  .discover-page .dashboard-create-button {
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+
+  .discover-toolbar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    margin-top: 24px;
+    margin-bottom: 24px;
+  }
+
+  .discover-search {
+    grid-column: 1 / -1;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .discover-filter-btn,
+  .discover-filter {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    justify-content: center;
+  }
+
+  .discover-dropdown {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .discover-dropdown-menu {
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  .discover-meta-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    width: 100%;
+    margin-bottom: 24px;
+  }
+
+  .discover-results {
+    display: flex;
+    flex-wrap: wrap;
+    min-width: 0;
+    line-height: 1.5;
+  }
+
+  .discover-rating-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .discover-quiz-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .discover-quiz-card {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 310px;
+    padding: 24px;
+  }
+}

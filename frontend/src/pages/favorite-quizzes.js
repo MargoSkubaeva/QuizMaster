@@ -3,6 +3,7 @@ import { renderDiscoverQuizCard } from '../components/discover-quiz-card.js';
 import { quizzes } from '../data/quizzes.js';
 import { getFavoriteIds } from '../data/favorites.js';
 import '../discover.css';
+const PAGE_SIZE = 4;
 
 function getFavoriteQuizzes() {
   const favoriteIds = getFavoriteIds();
@@ -39,7 +40,9 @@ export function renderFavoriteQuizzes() {
         <div class="discover-quiz-grid" id="favorite-quiz-grid">
           ${
             favoriteQuizzes.length
-              ? favoriteQuizzes.map((quiz) => renderDiscoverQuizCard(quiz)).join('')
+              ? favoriteQuizzes
+                  .map((quiz) => renderDiscoverQuizCard(quiz))
+                  .join('')
               : '<p style="color: #999; grid-column: 1 / -1;">No favorite quizzes yet.</p>'
           }
         </div>
@@ -57,13 +60,18 @@ export function renderFavoriteQuizzes() {
 export function initFavoriteQuizzesPage() {
   const searchInput = document.getElementById('favorite-search');
   const grid = document.getElementById('favorite-quiz-grid');
+  const loadMoreButton = document.getElementById('favorite-load-more');
 
   if (!grid) return;
 
+  let visibleCount = PAGE_SIZE;
+
   function updateGrid() {
     const query = searchInput?.value.trim().toLowerCase() || '';
+
     const favoriteQuizzes = getFavoriteQuizzes().filter((quiz) => {
       if (!query) return true;
+
       return (
         quiz.title.toLowerCase().includes(query) ||
         quiz.category?.toLowerCase().includes(query)
@@ -71,9 +79,32 @@ export function initFavoriteQuizzesPage() {
     });
 
     grid.innerHTML = favoriteQuizzes.length
-      ? favoriteQuizzes.map((quiz) => renderDiscoverQuizCard(quiz)).join('')
+      ? favoriteQuizzes
+          .slice(0, visibleCount)
+          .map((quiz) => renderDiscoverQuizCard(quiz))
+          .join('')
       : '<p style="color: #999; grid-column: 1 / -1;">No favorite quizzes found.</p>';
+
+    if (loadMoreButton) {
+      loadMoreButton.hidden = visibleCount >= favoriteQuizzes.length;
+    }
   }
 
-  searchInput?.addEventListener('input', updateGrid);
+  searchInput?.addEventListener('input', () => {
+    visibleCount = PAGE_SIZE;
+    updateGrid();
+  });
+
+  loadMoreButton?.addEventListener('click', () => {
+    visibleCount += PAGE_SIZE;
+    updateGrid();
+  });
+
+  grid.addEventListener('click', (event) => {
+    if (event.target.closest('.discover-card-favorite')) {
+      queueMicrotask(updateGrid);
+    }
+  });
+
+  updateGrid();
 }
