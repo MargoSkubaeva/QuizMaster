@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Any
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
@@ -50,3 +51,27 @@ class UserResponse(BaseModel):
 
 class MessageResponse(BaseModel):
     message: str = Field(examples=["Logged out"])
+
+
+class ErrorResponse(BaseModel):
+    """Формат помилок, який формують обробники в app/main.py."""
+
+    message: str = Field(description="Текст помилки", examples=["Validation error"])
+    errors: list[dict[str, Any]] | None = Field(
+        default=None,
+        description="Деталі по полях (лише для помилок валідації)",
+    )
+
+
+class ForgotPasswordRequest(BaseModel):
+    email: EmailStr = Field(description="Email облікового запису", examples=["andrii@example.com"])
+
+
+class ResetPasswordRequest(BaseModel):
+    token: str = Field(min_length=1, description="Токен з посилання в листі")
+    password: str = Field(
+        min_length=USER_PASSWORD_MIN_LENGTH,
+        max_length=USER_PASSWORD_MAX_LENGTH,
+        description="Новий пароль (8–64 символи)",
+        examples=["newsecret123"],
+    )

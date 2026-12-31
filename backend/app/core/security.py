@@ -1,5 +1,6 @@
 """Низькорівневі функції безпеки: хешування паролів і робота з JWT."""
 
+import hashlib
 from datetime import datetime, timedelta, timezone
 
 import jwt
@@ -41,6 +42,51 @@ def decode_access_token(token: str) -> int | None:
         payload = jwt.decode(
             token, settings.JWT_SECRET, algorithms=[settings.JWT_ALGORITHM]
         )
+        # Токен скидання пароля не можна використати як токен входу
+        if payload.get("type") == PASSWORD_RESET_TOKEN_TYPE:
+            return None
         return int(payload["sub"])
     except (jwt.PyJWTError, KeyError, ValueError):
         return None
+
+
+PASSWORD_RESET_TOKEN_TYPE = "password_reset"
+
+
+def _password_fingerprint(password_hash: str) -> str:
+    """Короткий відбиток поточного хешу пароля.
+
+    Він кладеться в токен скидання. Щойно пароль змінено, хеш стає іншим —
+    і всі раніше видані посилання автоматично перестають працювати
+    (посилання одноразове без окремої таблиці в БД).
+    """
+    return hashlib.sha256(password_hash.encode()).hexdigest()[:16]
+
+
+def create_password_reset_token(user_id: int, password_hash: str) -> str:
+    now = datetime.now(timezone.utc)
+    payload = {
+        "sub": str(user_id),
+        "type": PASSWORD_RESET_TOKEN_TYPE,
+        "pwd": _password_fingerprint(password_hash),
+        "iat": now,
+        "exp": now + timedelta(minutes=settings.PASSWORD_RESET_EXPIRE_MINUTES),
+    }
+    return jwt.encode(payload, settings.JWT_SECRET, algorithm=settings.JWT_ALGORITHM)
+
+
+def decode_password_reset_token(token: str) -> tuple[int, str] | None:
+    """Повертає (id користувача, відбиток пароля) або None, якщо токен невалідний."""
+    try:
+        payload = jwt.decode(
+            token, settings.JWT_SECRET, algorithms=[settings.JWT_ALGORITHM]
+        )
+        if payload.get("type") != PASSWORD_RESET_TOKEN_TYPE:
+            return None
+        return int(payload["sub"]), str(payload["pwd"])
+    except (jwt.PyJWTError, KeyError, ValueError):
+        return None
+
+
+def password_fingerprint_matches(password_hash: str, fingerprint: str) -> bool:
+    return _password_fingerprint(password_hash) == fingerprint

@@ -1,11 +1,21 @@
-from fastapi import APIRouter, Depends, HTTPException, Response, status
+from fastapi import (
+    APIRouter,
+    BackgroundTasks,
+    Depends,
+    HTTPException,
+    Response,
+    status,
+)
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
-from app.core.security import create_access_token
+from app.core.security import create_access_token, create_password_reset_token
 from app.db.session import get_db
 from app.schemas.user import (
+    ErrorResponse,
+    ForgotPasswordRequest,
     MessageResponse,
+    ResetPasswordRequest,
     UserLoginRequest,
     UserRegisterRequest,
     UserResponse,
@@ -13,8 +23,11 @@ from app.schemas.user import (
 from app.services.auth_service import (
     EmailAlreadyExistsError,
     authenticate_user,
+    get_user_by_email,
     register_user,
+    reset_password,
 )
+from app.services.email_service import send_password_reset_email
 
 router = APIRouter(prefix="/api/auth", tags=["Auth"])
 
@@ -97,3 +110,61 @@ def logout(response: Response):
         path="/",
     )
     return MessageResponse(message="Logged out")
+
+
+@router.post(
+    "/password/forgot",
+    response_model=MessageResponse,
+    status_code=status.HTTP_200_OK,
+    summary="Запит на відновлення пароля",
+    description=(
+        "Публічна кінцева точка. Приймає email і, якщо такий користувач існує, "
+        "надсилає лист із посиланням на сторінку введення нового пароля "
+        "(у параметрі `token`). Відповідь однакова незалежно від того, "
+        "чи існує email."
+    ),
+    responses={400: {"model": ErrorResponse, "description": "Некоректний формат email"}},
+)
+def forgot_password(
+    data: ForgotPasswordRequest,
+    background_tasks: BackgroundTasks,
+    db: Session = Depends(get_db),
+):
+    user = get_user_by_email(db, data.email)
+    if user is not None:
+        token = create_password_reset_token(user.id, user.password_hash)
+        # Лист шлемо у фоні: відповідь не чекає на SMTP-сервер
+        background_tasks.add_task(send_password_reset_email, user.email, user.name, token)
+    return MessageResponse(
+        message="If this email is registered, a password reset link has been sent"
+    )
+
+
+@router.post(
+    "/password/reset",
+    response_model=MessageResponse,
+    status_code=status.HTTP_200_OK,
+    summary="Встановлення нового пароля",
+    description=(
+        "Публічна кінцева точка. Приймає токен з листа і новий пароль. "
+        "Посилання одноразове і має обмежений час дії."
+    ),
+    responses={
+        400: {
+            "model": ErrorResponse,
+            "description": (
+                "Токен невалідний, прострочений або вже використаний "
+                "(`Invalid or expired reset token`), або новий пароль "
+                "не проходить валідацію (`Validation error`)"
+            ),
+        }
+    },
+)
+def reset_password_endpoint(data: ResetPasswordRequest, db: Session = Depends(get_db)):
+    user = reset_password(db, data.token, data.password)
+    if user is None:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid or expired reset token",
+        )
+    return MessageResponse(message="Password has been reset")
