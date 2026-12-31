@@ -6,7 +6,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.core.config import settings
-from app.api.routes import quizzes
+from app.api.routes import auth, quizzes, users
 
 app = FastAPI(
     title=settings.APP_NAME,
@@ -47,6 +47,8 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
     return JSONResponse(status_code=500, content={"message": "Internal server error"})
 
 
+app.include_router(auth.router)
+app.include_router(users.router)
 app.include_router(quizzes.router)
 
 

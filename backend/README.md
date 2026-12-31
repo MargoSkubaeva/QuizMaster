@@ -10,5 +10,8 @@ Backend застосунку QuizMaster (FastAPI, PostgreSQL, SQLAlchemy, Alembi
 
 Документація API: `/api/docs`
 
+## Документація для frontend
+- [Відновлення пароля](docs/password-reset.md)
+
 ## Тести
 `pytest`
